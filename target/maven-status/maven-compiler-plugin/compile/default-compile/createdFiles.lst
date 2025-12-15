@@ -1,0 +1,10 @@
+com\agro\reglesagro\config\SwaggerConfig.class
+com\agro\reglesagro\ReglesAgroApplication.class
+com\agro\reglesagro\repository\AnalyseHistoryRepository.class
+com\agro\reglesagro\controller\RegleController.class
+com\agro\reglesagro\model\AnalyseResult.class
+com\agro\reglesagro\model\ApiError.class
+com\agro\reglesagro\config\GlobalExceptionHandler.class
+com\agro\reglesagro\service\RegleService.class
+com\agro\reglesagro\model\AnalyseHistory.class
+com\agro\reglesagro\model\ApiError$FieldErrorDetails.class

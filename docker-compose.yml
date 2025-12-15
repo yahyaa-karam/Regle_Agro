@@ -1,0 +1,41 @@
+version: "3.9"
+
+services:
+
+  postgres:
+    image: postgres:15
+    container_name: postgres-agro
+    environment:
+      POSTGRES_DB: regle_db
+      POSTGRES_USER: regle_user
+      POSTGRES_PASSWORD: regle_pass
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks:
+      - agro-net
+
+  regles-agro:
+    image: regles-agro:1.0
+    container_name: regles-agro
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/regle_db
+      SPRING_DATASOURCE_USERNAME: regle_user
+      SPRING_DATASOURCE_PASSWORD: regle_pass
+    depends_on:
+      - postgres
+    networks:
+      - agro-net
+
+volumes:
+  pgdata:
+
+networks:
+  agro-net:
+    name: agro-network
